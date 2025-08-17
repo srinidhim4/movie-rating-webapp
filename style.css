@@ -1,0 +1,53 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    text-align: center;
+}
+
+h1 {
+    background-color: #222;
+    color: white;
+    padding: 10px;
+}
+
+.menu {
+    margin: 20px;
+}
+
+.menu button {
+    padding: 10px 15px;
+    margin: 5px;
+    background-color: #007BFF;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.menu button:hover {
+    background-color: #0056b3;
+}
+
+#addMovieForm {
+    background-color: white;
+    padding: 15px;
+    margin: 15px auto;
+    width: 300px;
+    border-radius: 5px;
+    box-shadow: 0 0 5px gray;
+}
+
+#addMovieForm input {
+    display: block;
+    width: 90%;
+    margin: 8px auto;
+    padding: 8px;
+}
+
+#movieList {
+    text-align: left;
+    max-width: 400px;
+    margin: 20px auto;
+    background: white;
+    padding: 15px;
+    border-radius: 5px;
+}

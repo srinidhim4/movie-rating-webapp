@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Movie Rating App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>🎬 Movie Rating App</h1>
+
+    <div class="menu">
+        <button onclick="showAddMovie()">1. Add Movie</button>
+        <button onclick="viewMovies()">2. View Movies</button>
+        <button onclick="sortByRating()">3. Sort by Rating</button>
+        <button onclick="sortByTitle()">4. Sort by Title</button>
+    </div>
+
+    <div id="addMovieForm" style="display:none;">
+        <h2>Add a Movie</h2>
+        <input type="text" id="title" placeholder="Enter title of the movie">
+        <input type="text" id="genre" placeholder="Enter genre">
+        <input type="number" step="0.1" id="rating" placeholder="Enter rating">
+        <button onclick="addMovie()">Add Movie</button>
+    </div>
+
+    <div id="movieList">
+        <!-- Movie list will appear here -->
+    </div>
+
+    <script>
+        let movies = [
+            { title: "Inception", genre: "Sci-Fi", rating: 8.8 },
+            { title: "Interstellar", genre: "Sci-Fi", rating: 8.6 },
+            { title: "Avengers: Endgame", genre: "Action", rating: 8.4 },
+            { title: "The Dark Knight", genre: "Action", rating: 9.0 }
+        ];
+
+        function showAddMovie() {
+            document.getElementById('addMovieForm').style.display = 'block';
+        }
+
+        function addMovie() {
+            let title = document.getElementById('title').value;
+            let genre = document.getElementById('genre').value;
+            let rating = parseFloat(document.getElementById('rating').value);
+
+            if (title && genre && !isNaN(rating)) {
+                movies.push({ title, genre, rating });
+                alert("Movie added!");
+                document.getElementById('addMovieForm').style.display = 'none';
+                viewMovies();
+            } else {
+                alert("Please fill all fields correctly!");
+            }
+        }
+
+        function viewMovies() {
+            let list = "<h2>Movie List:</h2><ul>";
+            movies.forEach(m => {
+                list += `<li>${m.title} (${m.genre}) - Rating: ${m.rating}</li>`;
+            });
+            list += "</ul>";
+            document.getElementById('movieList').innerHTML = list;
+        }
+
+        function sortByRating() {
+            movies.sort((a, b) => b.rating - a.rating);
+            alert("Sorted by rating (High to Low)");
+            viewMovies();
+        }
+
+        function sortByTitle() {
+            movies.sort((a, b) => a.title.localeCompare(b.title));
+            alert("Sorted by title (A-Z)");
+            viewMovies();
+        }
+    </script>
+
+</body>
+</html>
