@@ -1,0 +1,1 @@
+The Movie Rating App is a static website built using HTML, CSS, and JavaScript. It allows users to rate their favorite movies and discover new ones. The app features a simple and intuitive interface, making it easy for users to browse and rate movies. With its clean design and user-friendly features, the Movie Rating App is perfect for movie enthusiasts
